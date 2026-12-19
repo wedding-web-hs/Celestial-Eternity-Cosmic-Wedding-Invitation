@@ -1,0 +1,1281 @@
+/* Section 1: Couple Hero & Invitation */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(var(--nav-height) + 34px);
+  padding-bottom: 56px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.78fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.hero-copy-col {
+  padding: clamp(28px, 4vw, 48px);
+}
+
+.hero-title {
+  margin: 4px 0 18px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  color: var(--starlight-white);
+}
+
+.hero-ampersand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #b79de3;
+  display: inline-block;
+  margin: 0 4px;
+}
+
+.hero-formal-invite {
+  margin: 0 0 28px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2vw, 1.45rem);
+  line-height: 1.55;
+  color: var(--silver);
+  max-width: 60ch;
+}
+
+.hero-details-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 28px;
+  border-radius: 18px;
+  background: rgba(8, 13, 37, 0.68);
+  border: 1px solid rgba(216, 220, 232, 0.18);
+}
+
+.hero-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b79de3;
+}
+
+.detail-value {
+  font-size: 0.96rem;
+  color: var(--starlight-white);
+}
+
+.detail-sub {
+  font-size: 0.8rem;
+  color: var(--silver);
+  line-height: 1.4;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Hero Floating CSS 3D Keepsake Card */
+.hero-holo-col {
+  display: flex;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.floating-keepsake-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  padding: 36px 26px;
+  border-radius: 26px;
+  text-align: center;
+  background: linear-gradient(
+    160deg,
+    rgba(51, 32, 92, 0.78) 0%,
+    rgba(8, 13, 37, 0.9) 62%,
+    rgba(118, 85, 165, 0.36) 100%
+  );
+  border: 1px solid rgba(247, 243, 255, 0.34);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 28px 70px rgba(3, 5, 18, 0.75),
+    0 0 50px rgba(118, 85, 165, 0.3);
+  overflow: hidden;
+  animation: gentleLevitation 6.5s ease-in-out infinite;
+}
+
+@keyframes gentleLevitation {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.keepsake-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  margin-top: -120px;
+  margin-left: -120px;
+  border-radius: 50%;
+  border: 1px dashed rgba(216, 220, 232, 0.25);
+  pointer-events: none;
+  animation: orbitSpinSlow 24s linear infinite;
+}
+
+@keyframes orbitSpinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.keepsake-coords {
+  margin: 0 0 18px;
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: var(--silver);
+}
+
+.keepsake-crest {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.14em;
+  color: var(--starlight-white);
+  background: radial-gradient(circle at 35% 30%, rgba(118, 85, 165, 0.6), rgba(8, 13, 37, 0.92));
+  border: 1px solid rgba(247, 243, 255, 0.42);
+  box-shadow: 0 0 32px rgba(118, 85, 165, 0.5);
+}
+
+.keepsake-caption {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--starlight-white);
+}
+
+.keepsake-sub {
+  margin: 0 0 22px;
+  font-size: 0.84rem;
+  color: var(--silver);
+}
+
+.keepsake-ics-btn {
+  position: relative;
+  z-index: 2;
+  background: rgba(247, 243, 255, 0.12);
+  color: var(--starlight-white);
+  border: 1px solid rgba(247, 243, 255, 0.3);
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.keepsake-ics-btn:hover {
+  background: rgba(118, 85, 165, 0.48);
+  transform: translateY(-1px);
+}
+
+.scroll-cue {
+  margin: 34px auto 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--starlight-white), transparent);
+}
+
+/* Section 2: Family Invitation */
+.family-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.family-card {
+  padding: clamp(24px, 3.5vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.family-role {
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b79de3;
+  font-weight: 600;
+}
+
+.family-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 500;
+  color: var(--starlight-white);
+}
+
+.family-location {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  color: var(--silver);
+}
+
+.family-blessing {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--starlight-white);
+  font-style: italic;
+}
+
+.family-siblings {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(216, 220, 232, 0.16);
+  font-size: 0.85rem;
+  color: var(--silver);
+}
+
+.family-center-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.celestial-union-ring {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--starlight-white);
+  background: radial-gradient(circle, rgba(118, 85, 165, 0.65), rgba(8, 13, 37, 0.9));
+  border: 1px solid rgba(247, 243, 255, 0.4);
+  box-shadow: 0 0 36px rgba(118, 85, 165, 0.5);
+}
+
+.family-center-emblem p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--silver);
+}
+
+/* Section 3: Our Love Story */
+.story-timeline {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.story-timeline::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(216, 220, 232, 0.45) 12%,
+    rgba(118, 85, 165, 0.8) 50%,
+    rgba(216, 220, 232, 0.45) 88%,
+    transparent
+  );
+}
+
+.story-card {
+  position: relative;
+  margin-left: 58px;
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.story-node-dot {
+  position: absolute;
+  left: -42px;
+  top: 30px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--starlight-white);
+  border: 3px solid var(--cosmic-purple);
+  box-shadow: 0 0 18px var(--starlight-white);
+}
+
+.story-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.story-era {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c5b0ee;
+}
+
+.story-constellation-tag {
+  font-size: 0.75rem;
+  color: var(--silver);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(216, 220, 232, 0.22);
+  background: rgba(8, 13, 37, 0.55);
+}
+
+.story-card h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 500;
+  color: var(--starlight-white);
+}
+
+.story-location {
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  color: var(--silver);
+}
+
+.story-summary {
+  margin: 0 0 10px;
+  color: var(--starlight-white);
+  line-height: 1.65;
+}
+
+.story-detail {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--silver);
+}
+
+/* Section 4: Wedding Schedule */
+.schedule-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.schedule-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  background: rgba(8, 13, 37, 0.72);
+  color: var(--silver);
+  border: 1px solid rgba(216, 220, 232, 0.22);
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.filter-pill:hover {
+  color: var(--starlight-white);
+  border-color: var(--silver);
+}
+
+.filter-pill.active {
+  background: linear-gradient(135deg, var(--cosmic-purple), var(--deep-violet));
+  color: var(--starlight-white);
+  border-color: rgba(247, 243, 255, 0.45);
+  box-shadow: 0 6px 20px rgba(118, 85, 165, 0.4);
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.schedule-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-card.is-highlight {
+  border-color: rgba(247, 243, 255, 0.48);
+  background: linear-gradient(
+    145deg,
+    rgba(51, 32, 92, 0.82) 0%,
+    rgba(13, 18, 49, 0.92) 70%
+  );
+}
+
+.schedule-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c5b0ee;
+  font-weight: 600;
+}
+
+.schedule-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--starlight-white);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.schedule-card h3 {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--starlight-white);
+}
+
+.schedule-loc {
+  font-size: 0.86rem;
+  color: var(--silver);
+  margin: 0;
+}
+
+.schedule-desc {
+  margin: 2px 0 6px;
+  font-size: 0.93rem;
+  color: rgba(247, 243, 255, 0.9);
+  line-height: 1.55;
+}
+
+.schedule-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(216, 220, 232, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--silver);
+}
+
+.event-ics-link {
+  background: transparent;
+  border: 1px solid rgba(216, 220, 232, 0.3);
+  color: var(--starlight-white);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.event-ics-link:hover {
+  background: rgba(118, 85, 165, 0.45);
+}
+
+/* Section 5: Cosmic Countdown */
+.countdown-shell {
+  padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 48px);
+  text-align: center;
+}
+
+.countdown-target-copy {
+  margin: 0 auto 32px;
+  max-width: 560px;
+  color: var(--silver);
+}
+
+.countdown-dials {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 160px));
+  justify-content: center;
+  gap: clamp(14px, 3vw, 28px);
+  margin-bottom: 30px;
+}
+
+.countdown-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dial-ring {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 25%, rgba(118, 85, 165, 0.48), rgba(8, 13, 37, 0.92));
+  border: 1px solid rgba(247, 243, 255, 0.34);
+  box-shadow:
+    inset 0 0 28px rgba(118, 85, 165, 0.35),
+    0 14px 36px rgba(3, 5, 18, 0.65);
+}
+
+.dial-number {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-weight: 500;
+  color: var(--starlight-white);
+  line-height: 1;
+}
+
+.dial-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.countdown-footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.tz-pill {
+  font-size: 0.82rem;
+  color: var(--silver);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 13, 37, 0.65);
+  border: 1px solid rgba(216, 220, 232, 0.2);
+}
+
+/* Section 6: Photo Gallery & Lightbox */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: rgba(8, 13, 37, 0.86);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--midnight-navy), var(--deep-violet));
+}
+
+.gallery-card.is-portrait .gallery-thumb-wrap {
+  aspect-ratio: 4 / 4.2;
+}
+
+.gallery-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card:hover .gallery-thumb-wrap img {
+  transform: scale(1.06);
+}
+
+.gallery-card-caption {
+  padding: 16px 18px;
+}
+
+.gallery-card-caption h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--starlight-white);
+}
+
+.gallery-card-caption p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--silver);
+  line-height: 1.45;
+}
+
+/* Lightbox Modal */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  background: rgba(5, 8, 24, 0.94);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.gallery-lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-figure {
+  margin: 0;
+  max-width: min(90vw, 960px);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lightbox-figure img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 16px;
+  border: 1px solid rgba(247, 243, 255, 0.3);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+}
+
+.lightbox-figure figcaption {
+  text-align: center;
+}
+
+.lightbox-figure h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  color: var(--starlight-white);
+}
+
+.lightbox-figure p {
+  margin: 0;
+  color: var(--silver);
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  background: rgba(51, 32, 92, 0.72);
+  color: var(--starlight-white);
+  border: 1px solid rgba(247, 243, 255, 0.34);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lightbox-close {
+  top: 22px;
+  right: 22px;
+}
+
+.lightbox-prev {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next {
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Section 7: Venue & Interactive Estate Map */
+.venue-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.venue-info-card,
+.venue-map-card {
+  padding: clamp(24px, 3.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+}
+
+.venue-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c5b0ee;
+  margin-bottom: 8px;
+}
+
+.venue-info-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 500;
+}
+
+.venue-address {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  color: var(--silver);
+}
+
+.venue-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.venue-logistics-list {
+  display: grid;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(216, 220, 232, 0.16);
+}
+
+.logistics-item h4 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: var(--starlight-white);
+}
+
+.logistics-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--silver);
+  line-height: 1.55;
+}
+
+.venue-map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.venue-map-header h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.map-hint {
+  font-size: 0.76rem;
+  color: var(--silver);
+}
+
+.venue-interactive-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 280px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at 60% 35%, rgba(118, 85, 165, 0.3), rgba(8, 13, 37, 0.96));
+  border: 1px solid rgba(216, 220, 232, 0.22);
+  margin-bottom: 16px;
+}
+
+.venue-pin-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(8, 13, 37, 0.9);
+  color: var(--starlight-white);
+  border: 1px solid rgba(247, 243, 255, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.venue-pin-btn:hover,
+.venue-pin-btn.active {
+  background: var(--cosmic-purple);
+  transform: translate(-50%, -50%) scale(1.07);
+  z-index: 3;
+}
+
+.venue-pin-detail {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(8, 13, 37, 0.72);
+  border: 1px solid rgba(216, 220, 232, 0.18);
+  font-size: 0.88rem;
+  color: var(--silver);
+  line-height: 1.5;
+}
+
+.venue-pin-detail strong {
+  color: var(--starlight-white);
+}
+
+/* Section 8: RSVP Form & Holographic Guest Pass */
+.rsvp-container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.rsvp-card {
+  padding: clamp(26px, 4vw, 44px);
+}
+
+.rsvp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label,
+.form-field-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--starlight-white);
+}
+
+.form-field input[type='text'],
+.form-field input[type='email'],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 220, 232, 0.28);
+  background: rgba(8, 13, 37, 0.82);
+  color: var(--starlight-white);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.attendance-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.attendance-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 220, 232, 0.26);
+  background: rgba(8, 13, 37, 0.72);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.attendance-option:has(input:checked) {
+  border-color: var(--starlight-white);
+  background: rgba(118, 85, 165, 0.34);
+}
+
+.events-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.event-checkbox-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(216, 220, 232, 0.22);
+  background: rgba(8, 13, 37, 0.65);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.rsvp-submit-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.rsvp-error-msg {
+  color: #ffb8cc;
+  font-size: 0.86rem;
+  margin: 0;
+}
+
+/* Confirmed Holographic Boarding Pass */
+.rsvp-pass-card {
+  padding: clamp(28px, 4vw, 44px);
+  text-align: center;
+}
+
+.pass-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(118, 85, 165, 0.45);
+  border: 1px solid rgba(247, 243, 255, 0.38);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.rsvp-pass-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 500;
+}
+
+.pass-summary-grid {
+  margin: 24px 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(8, 13, 37, 0.74);
+  border: 1px dashed rgba(216, 220, 232, 0.32);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.pass-summary-grid span {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c5b0ee;
+  margin-bottom: 3px;
+}
+
+.pass-summary-grid strong {
+  font-size: 0.94rem;
+  color: var(--starlight-white);
+}
+
+/* Section 9: Music Showcase */
+.music-showcase-card {
+  padding: clamp(28px, 4vw, 44px);
+}
+
+.music-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.music-showcase-card .section-title {
+  text-align: left;
+}
+
+.music-showcase-card .section-lead {
+  margin: 0 0 22px;
+}
+
+.track-list {
+  display: grid;
+  gap: 10px;
+}
+
+.track-item-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 220, 232, 0.18);
+  background: rgba(8, 13, 37, 0.65);
+  color: var(--starlight-white);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.track-item-btn:hover,
+.track-item-btn.active {
+  border-color: rgba(247, 243, 255, 0.45);
+  background: rgba(51, 32, 92, 0.56);
+}
+
+.track-item-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.track-item-sub {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--silver);
+}
+
+.music-visualizer-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(8, 13, 37, 0.72);
+  border: 1px solid rgba(216, 220, 232, 0.2);
+}
+
+#music-visualizer-canvas {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 12px;
+}
+
+.music-big-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-icon-round {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 220, 232, 0.34);
+  background: rgba(51, 32, 92, 0.45);
+  color: var(--starlight-white);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+/* Section 10: Closing Universe Scene */
+.closing-section {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 110px;
+}
+
+.closing-inner {
+  max-width: 720px;
+}
+
+.closing-constellation-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.closing-star-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--starlight-white);
+  box-shadow: 0 0 16px var(--starlight-white);
+}
+
+.closing-line {
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--silver), transparent);
+}
+
+.closing-monogram {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(247, 243, 255, 0.36);
+  background: rgba(51, 32, 92, 0.52);
+}
+
+.closing-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  color: var(--starlight-white);
+}
+
+.closing-blessing {
+  margin: 0 auto 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2vw, 1.45rem);
+  color: var(--silver);
+  line-height: 1.6;
+}
+
+.closing-signature {
+  margin: 0 0 30px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--starlight-white);
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.wedding-footer {
+  padding-top: 24px;
+  border-top: 1px solid rgba(216, 220, 232, 0.16);
+  font-size: 0.84rem;
+  color: var(--silver);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .hero-grid,
+  .venue-layout,
+  .music-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .family-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-details-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-dials {
+    grid-template-columns: repeat(2, minmax(110px, 150px));
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rsvp-form-grid,
+  .attendance-toggle {
+    grid-template-columns: 1fr;
+  }
+
+  .story-timeline::before {
+    left: 12px;
+  }
+
+  .story-card {
+    margin-left: 34px;
+  }
+
+  .story-node-dot {
+    left: -29px;
+  }
+}

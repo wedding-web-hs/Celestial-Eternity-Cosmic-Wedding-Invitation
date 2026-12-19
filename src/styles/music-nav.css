@@ -1,0 +1,394 @@
+/* Sticky Celestial Navigation Bar */
+.celestial-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-navbar);
+  background: rgba(8, 13, 37, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(216, 220, 232, 0.16);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+body.intro-locked .celestial-navbar {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.nav-container {
+  max-width: 1280px;
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--starlight-white);
+  flex-shrink: 0;
+}
+
+.nav-monogram {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(51, 32, 92, 0.7);
+  border: 1px solid rgba(247, 243, 255, 0.32);
+}
+
+.nav-date-tag {
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  color: var(--silver);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 22px);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--silver);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--starlight-white);
+}
+
+.nav-links .nav-rsvp-pill {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--cosmic-purple), var(--deep-violet));
+  color: var(--starlight-white);
+  border: 1px solid rgba(247, 243, 255, 0.34);
+  font-weight: 600;
+}
+
+.nav-utilities {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(216, 220, 232, 0.08);
+  color: var(--silver);
+  border: 1px solid rgba(216, 220, 232, 0.22);
+  border-radius: var(--radius-pill);
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-icon-btn:hover,
+.nav-icon-btn[aria-pressed='true'] {
+  color: var(--starlight-white);
+  background: rgba(118, 85, 165, 0.45);
+  border-color: rgba(247, 243, 255, 0.46);
+}
+
+.nav-mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(216, 220, 232, 0.08);
+  border: 1px solid rgba(216, 220, 232, 0.24);
+  cursor: pointer;
+}
+
+.nav-mobile-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--starlight-white);
+  border-radius: 2px;
+}
+
+.mobile-drawer {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 24px 22px;
+  gap: 10px;
+  background: rgba(8, 13, 37, 0.96);
+  border-top: 1px solid rgba(216, 220, 232, 0.14);
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+.mobile-drawer a {
+  text-decoration: none;
+  color: var(--silver);
+  font-size: 1rem;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(216, 220, 232, 0.08);
+}
+
+.mobile-drawer .mobile-rsvp-link {
+  color: var(--starlight-white);
+  font-weight: 700;
+}
+
+/* Interactive 3D Sky Explorer HUD */
+.sky-explorer-hud {
+  position: fixed;
+  bottom: 84px;
+  left: 22px;
+  z-index: var(--z-sky-hud);
+  width: min(92vw, 410px);
+}
+
+.sky-explorer-hud[hidden] {
+  display: none;
+}
+
+.sky-hud-card {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(8, 13, 37, 0.88);
+  border: 1px solid rgba(247, 243, 255, 0.34);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+}
+
+.sky-hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sky-hud-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c5b0ee;
+}
+
+.sky-hud-close {
+  background: rgba(216, 220, 232, 0.12);
+  color: var(--starlight-white);
+  border: 1px solid rgba(216, 220, 232, 0.3);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.sky-hud-instructions {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: var(--silver);
+}
+
+.sky-body-details {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(51, 32, 92, 0.38);
+  border: 1px solid rgba(216, 220, 232, 0.18);
+  margin-bottom: 12px;
+}
+
+.sky-body-details h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--starlight-white);
+}
+
+.sky-body-details p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--silver);
+  line-height: 1.45;
+}
+
+.sky-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sky-preset-btn {
+  background: rgba(8, 13, 37, 0.8);
+  color: var(--silver);
+  border: 1px solid rgba(216, 220, 232, 0.24);
+  border-radius: var(--radius-pill);
+  padding: 6px 11px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sky-preset-btn.active,
+.sky-preset-btn:hover {
+  background: var(--cosmic-purple);
+  color: var(--starlight-white);
+  border-color: var(--starlight-white);
+}
+
+/* Floating Unobtrusive Mini Music Player */
+.floating-music-bar {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: var(--z-music-bar);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 16, 44, 0.88);
+  border: 1px solid rgba(216, 220, 232, 0.28);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 40px rgba(3, 5, 18, 0.7);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+body.intro-locked .floating-music-bar {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+
+.mini-play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 243, 255, 0.4);
+  background: linear-gradient(135deg, var(--cosmic-purple), var(--deep-violet));
+  color: var(--starlight-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.mini-track-meta {
+  display: flex;
+  flex-direction: column;
+  max-width: 170px;
+}
+
+.mini-track-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--starlight-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-track-status {
+  font-size: 0.68rem;
+  color: var(--silver);
+}
+
+.mini-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.mini-bars span {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--silver);
+  transition: height 0.2s ease;
+}
+
+.floating-music-bar.is-playing .mini-bars span {
+  background: #c5b0ee;
+  animation: eqPulse 0.9s ease-in-out infinite alternate;
+}
+
+.floating-music-bar.is-playing .mini-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.floating-music-bar.is-playing .mini-bars span:nth-child(3) {
+  animation-delay: 0.45s;
+}
+.floating-music-bar.is-playing .mini-bars span:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+@keyframes eqPulse {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 16px;
+  }
+}
+
+.mini-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: var(--silver);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px;
+}
+
+.mini-volume-slider {
+  width: 58px;
+  accent-color: var(--cosmic-purple);
+  cursor: pointer;
+}
+
+@media (max-width: 1020px) {
+  .nav-links,
+  .nav-date-tag,
+  .utility-label {
+    display: none;
+  }
+
+  .nav-mobile-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .mini-volume-slider,
+  .mini-bars {
+    display: none;
+  }
+
+  .floating-music-bar {
+    right: 12px;
+    bottom: 12px;
+  }
+}

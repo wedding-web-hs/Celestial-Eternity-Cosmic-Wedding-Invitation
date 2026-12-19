@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Celestial Eternity — Two Souls, One Universe. Join Elena Vance & Lucas Mercer on Saturday, May 22, 2027 at Belvedere Botanical Conservatory & Observatory, Santa Barbara, CA."
+    />
+    <meta name="theme-color" content="#080D25" />
+    <title>Elena &amp; Lucas — Celestial Eternity Wedding Invitation</title>
+
+    <!-- Google Fonts: Refined classical serif + clean geometric sans with crisp tabular numerals -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Inline Celestial SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080D25'/%3E%3Cpath d='M36 14a16 16 0 1 0 14 23.6A13 13 0 0 1 36 14z' fill='%23F7F3FF'/%3E%3Ccircle cx='44' cy='20' r='2.5' fill='%237655A5'/%3E%3Ccircle cx='22' cy='20' r='1.5' fill='%23D8DCE8'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="/assets/index-BGvEhRAx.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-DyjeZvpA.js">
+    <link rel="modulepreload" crossorigin href="/assets/gsap-DdEiTQuA.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BxfRhjJ7.css">
+  </head>
+  <body>
+    <!-- Fixed Full-Viewport Three.js WebGL Celestial Canvas -->
+    <div id="universe-canvas-wrapper" aria-hidden="true">
+      <canvas id="universe-canvas"></canvas>
+    </div>
+
+    <!-- Interactive 3D Constellation Line Overlay (Cursor Starlight Resonance) -->
+    <canvas id="constellation-cursor-canvas" aria-hidden="true"></canvas>
+
+    <!-- Skip Link for Accessibility -->
+    <a class="skip-to-content" href="#hero">Skip to Wedding Invitation</a>
+
+    <!-- Cinematic 3D Intro Stage (Acts I–V -> Holographic Card 3D Reveal) -->
+    <div id="intro-stage" class="intro-stage" role="dialog" aria-modal="true" aria-label="Cinematic Wedding Invitation Intro">
+      <div class="intro-vignette" aria-hidden="true"></div>
+
+      <!-- Top HUD Controls (Always unobtrusive & easy to skip) -->
+      <div class="intro-top-bar">
+        <div class="intro-brand">
+          <span class="intro-monogram-pill">E &amp; L</span>
+          <span class="intro-theme-label">Celestial Eternity</span>
+        </div>
+        <div class="intro-actions">
+          <button id="intro-skip-btn" class="btn-ghost-silver" type="button">
+            Skip Intro <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Story Caption & Act Progress Indicator -->
+      <div class="intro-narrative" aria-live="polite">
+        <p id="intro-act-eyebrow" class="intro-act-eyebrow">Act I &middot; The Quiet Cosmos</p>
+        <h2 id="intro-act-title" class="intro-act-title">In the stillness of a dark universe&hellip;</h2>
+        <p id="intro-act-subtitle" class="intro-act-subtitle">Two distant lights began moving toward one destiny.</p>
+      </div>
+
+      <!-- Constellation SVG Guide Overlay synced with Three.js 3D Constellation -->
+      <div id="intro-constellation-overlay" class="intro-constellation-overlay" aria-hidden="true">
+        <svg viewBox="0 0 680 240" class="constellation-initials-svg" fill="none">
+          <!-- E Constellation -->
+          <path class="constellation-stroke" d="M 185 45 L 110 45 L 110 120 L 172 120 M 110 120 L 110 195 L 188 195" />
+          <!-- Infinity / Ampersand Celestial Bridge -->
+          <path class="constellation-stroke constellation-stroke-bridge" d="M 275 120 L 340 72 L 405 120 L 340 168 Z" />
+          <path class="constellation-stroke constellation-stroke-bridge" d="M 240 120 L 275 120 M 405 120 L 440 120" />
+          <!-- L Constellation -->
+          <path class="constellation-stroke" d="M 495 45 L 495 195 L 575 195" />
+          <!-- Glowing Star Nodes -->
+          <g class="constellation-nodes">
+            <circle cx="185" cy="45" r="4.5" />
+            <circle cx="110" cy="45" r="5.5" />
+            <circle cx="110" cy="120" r="5" />
+            <circle cx="172" cy="120" r="4" />
+            <circle cx="110" cy="195" r="5.5" />
+            <circle cx="188" cy="195" r="4.5" />
+            <circle cx="340" cy="72" r="5" />
+            <circle cx="275" cy="120" r="4.5" />
+            <circle cx="405" cy="120" r="4.5" />
+            <circle cx="340" cy="168" r="5" />
+            <circle cx="495" cy="45" r="5.5" />
+            <circle cx="495" cy="195" r="5.5" />
+            <circle cx="575" cy="195" r="4.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Floating CSS 3D Holographic Invitation Card -->
+      <div id="intro-card-perspective" class="intro-card-perspective">
+        <div id="intro-holo-card" class="intro-holo-card">
+          <!-- Front Face: Celestial Monogram Seal -->
+          <div class="holo-face holo-front">
+            <div class="holo-foil-sheen" aria-hidden="true"></div>
+            <div class="holo-inner-border">
+              <span class="holo-corner holo-tl" aria-hidden="true"></span>
+              <span class="holo-corner holo-tr" aria-hidden="true"></span>
+              <span class="holo-corner holo-bl" aria-hidden="true"></span>
+              <span class="holo-corner holo-br" aria-hidden="true"></span>
+
+              <p class="holo-kicker">Two Souls &middot; One Universe</p>
+              <div class="holo-wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 100 100" class="seal-svg">
+                  <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" fill="none" />
+                  <circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="0.75" fill="none" />
+                  <path d="M56 26a22 22 0 1 0 18 33 17 17 0 0 1-18-33z" fill="currentColor" opacity="0.25" />
+                </svg>
+                <span>E &amp; L</span>
+              </div>
+              <p class="holo-front-title">Celestial Eternity</p>
+              <p class="holo-front-date">May 22, 2027</p>
+            </div>
+          </div>
+
+          <!-- Back Face (Revealed on 3D Rotation): Real Wedding Invitation -->
+          <div class="holo-face holo-back">
+            <div class="holo-foil-sheen" aria-hidden="true"></div>
+            <div class="holo-inner-border holo-back-content">
+              <p class="holo-kicker">Together With Their Families</p>
+              <h1 class="holo-couple-names">
+                Elena Vance <span class="amp">&amp;</span> Lucas Mercer
+              </h1>
+              <p class="holo-invite-copy">
+                Joyfully invite you to witness and celebrate the union of their lives beneath the twilight sky.
+              </p>
+              <div class="holo-meta-grid">
+                <div>
+                  <span class="holo-meta-label">When</span>
+                  <span class="holo-meta-value">Saturday, May 22, 2027 &middot; 5:00 PM</span>
+                </div>
+                <div>
+                  <span class="holo-meta-label">Where</span>
+                  <span class="holo-meta-value">Belvedere Conservatory &amp; Observatory, Santa Barbara</span>
+                </div>
+              </div>
+              <div class="holo-cta-row">
+                <button id="enter-with-music-btn" class="btn-primary-celestial" type="button">
+                  Open Invitation &amp; Music
+                </button>
+                <button id="enter-silent-btn" class="btn-secondary-silver" type="button">
+                  Enter Without Sound
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Step Dots -->
+      <div class="intro-progress-bar" aria-hidden="true">
+        <span class="intro-step active" data-step="0"></span>
+        <span class="intro-step" data-step="1"></span>
+        <span class="intro-step" data-step="2"></span>
+        <span class="intro-step" data-step="3"></span>
+        <span class="intro-step" data-step="4"></span>
+      </div>
+    </div>
+
+    <!-- Sticky Accessible Top Navigation (Unobtrusive, Never Blocked by 3D) -->
+    <header id="main-navbar" class="celestial-navbar" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="#hero" class="nav-brand">
+          <span class="nav-monogram">E &amp; L</span>
+          <span class="nav-date-tag">05 &middot; 22 &middot; 27</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Wedding sections">
+          <a href="#hero">Invitation</a>
+          <a href="#families">Families</a>
+          <a href="#story">Our Story</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#countdown">Countdown</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#venue">Venue</a>
+          <a href="#rsvp" class="nav-rsvp-pill">RSVP</a>
+        </nav>
+
+        <div class="nav-utilities">
+          <button
+            id="sky-explorer-toggle"
+            class="nav-icon-btn"
+            type="button"
+            title="Toggle Interactive 3D Planetary Sky Mode"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-25 12 12)" />
+            </svg>
+            <span class="utility-label">3D Sky</span>
+          </button>
+          <button
+            id="replay-intro-btn"
+            class="nav-icon-btn"
+            type="button"
+            title="Replay Cinematic 3D Intro"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span class="utility-label">Replay Intro</span>
+          </button>
+          <button
+            id="mobile-menu-btn"
+            class="nav-mobile-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Toggle navigation menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <a href="#hero">Invitation</a>
+        <a href="#families">Family Invitation</a>
+        <a href="#story">Our Love Story</a>
+        <a href="#schedule">Event Schedule</a>
+        <a href="#countdown">Cosmic Countdown</a>
+        <a href="#gallery">Photo Gallery</a>
+        <a href="#venue">Venue &amp; Directions</a>
+        <a href="#music">Soundtrack</a>
+        <a href="#rsvp" class="mobile-rsvp-link">RSVP Now</a>
+      </div>
+    </header>
+
+    <!-- Interactive 3D Planetary Sky HUD (Only active when user clicks "3D Sky" or uses Planet Explorer) -->
+    <aside id="sky-explorer-hud" class="sky-explorer-hud" hidden aria-label="Interactive 3D Planetary System Explorer">
+      <div class="sky-hud-card">
+        <div class="sky-hud-header">
+          <span class="sky-hud-badge">Interactive 3D Cosmos</span>
+          <button id="sky-hud-close" class="sky-hud-close" type="button" aria-label="Return to Reading Mode">
+            Exit 3D Sky &times;
+          </button>
+        </div>
+        <p class="sky-hud-instructions">
+          Drag anywhere to orbit our celestial system &middot; Scroll to zoom &middot; Click any planet or constellation node to inspect.
+        </p>
+        <div id="sky-body-details" class="sky-body-details">
+          <h3 id="sky-body-name">Celestial Eternity System</h3>
+          <p id="sky-body-desc">
+            Select the Silver Moon, Violet Ringed World, Twin Binary Stars, or E&amp;L Constellation in 3D space—or jump with the presets below.
+          </p>
+        </div>
+        <div class="sky-presets" role="group" aria-label="Focus celestial body">
+          <button type="button" class="sky-preset-btn active" data-target="overview">Full Orbit</button>
+          <button type="button" class="sky-preset-btn" data-target="moon">Silver Moon</button>
+          <button type="button" class="sky-preset-btn" data-target="planet">Violet Saturn</button>
+          <button type="button" class="sky-preset-btn" data-target="binary">Twin Stars</button>
+          <button type="button" class="sky-preset-btn" data-target="constellation">E &amp; L</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Wedding Experience -->
+    <main id="wedding-main" class="wedding-main">
+      <!-- SECTION 1: COUPLE HERO & INVITATION -->
+      <section id="hero" class="wedding-section hero-section" data-cosmos-scene="hero">
+        <div class="section-inner hero-grid">
+          <div class="hero-copy-col glass-card holo-tilt" data-tilt-intensity="6">
+            <div class="holo-foil-sheen" aria-hidden="true"></div>
+            <span class="section-eyebrow">Celestial Eternity &middot; Two Souls, One Universe</span>
+            <h1 class="hero-title">
+              Elena Vance <span class="hero-ampersand">&amp;</span> Lucas Mercer
+            </h1>
+            <p class="hero-formal-invite">
+              Together with our families, we joyfully invite you to join us beneath the evening stars as we pledge our lives to one another in marriage.
+            </p>
+
+            <div class="hero-details-strip">
+              <div class="hero-detail-item">
+                <span class="detail-label">Wedding Date</span>
+                <strong class="detail-value">Saturday, May 22, 2027</strong>
+                <span class="detail-sub">Ceremony begins promptly at 5:00 PM</span>
+              </div>
+              <div class="hero-detail-item">
+                <span class="detail-label">Celebration Venue</span>
+                <strong class="detail-value">Belvedere Conservatory &amp; Observatory</strong>
+                <span class="detail-sub">Santa Barbara, California</span>
+              </div>
+              <div class="hero-detail-item">
+                <span class="detail-label">Attire</span>
+                <strong class="detail-value">Black Tie Celestial</strong>
+                <span class="detail-sub">Midnight navy, deep violet, silver &amp; evening gowns</span>
+              </div>
+            </div>
+
+            <div class="hero-cta-group">
+              <a href="#rsvp" class="btn-primary-celestial">RSVP by April 10, 2027</a>
+              <a href="#schedule" class="btn-secondary-silver">View Wedding Schedule</a>
+              <button id="hero-explore-sky-btn" type="button" class="btn-ghost-silver">
+                Explore 3D Planetary Sky
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating 3D Holographic Keepsake Seal Card (Non-obstructive visual anchor) -->
+          <div class="hero-holo-col">
+            <div class="floating-keepsake-card holo-tilt" data-tilt-intensity="14">
+              <div class="holo-foil-sheen" aria-hidden="true"></div>
+              <div class="keepsake-orbit-ring" aria-hidden="true"></div>
+              <p class="keepsake-coords">34&deg;26&prime;N &middot; 119&deg;42&prime;W</p>
+              <div class="keepsake-crest">E &amp; L</div>
+              <p class="keepsake-caption">Waxing Gibbous Moon &middot; 89% Illumination</p>
+              <p class="keepsake-sub">May 22, 2027 &middot; Twilight Alignment</p>
+              <button id="hero-download-ics" type="button" class="keepsake-ics-btn">
+                + Save Wedding Date (.ics)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#families" class="scroll-cue" aria-label="Scroll to Family Invitation">
+          <span>Scroll to Explore Our Universe</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- SECTION 2: FAMILY INVITATION -->
+      <section id="families" class="wedding-section" data-cosmos-scene="families">
+        <div class="section-inner">
+          <div class="section-header reveal-up">
+            <span class="section-eyebrow">With Blessings &amp; Gratitude</span>
+            <h2 class="section-title">A Joyful Family Invitation</h2>
+            <p class="section-lead">
+              Every constellation begins with the stars that guided us home. With deepest love and honor, our families invite you to share in this milestone.
+            </p>
+          </div>
+
+          <div class="family-grid">
+            <article class="glass-card family-card holo-tilt reveal-up" data-tilt-intensity="8">
+              <div class="holo-foil-sheen" aria-hidden="true"></div>
+              <span class="family-role">Parents of the Bride</span>
+              <h3>Mr. Arthur &amp; Mrs. Claire Vance</h3>
+              <p class="family-location">San Francisco, California</p>
+              <p class="family-blessing">
+                &ldquo;Watching Elena grow into a woman of boundless curiosity and grace—and seeing that same light reflected in Lucas—is our greatest joy. We warmly welcome you to our family celebration.&rdquo;
+              </p>
+              <div class="family-siblings">With sister Nora Vance &amp; grandmother Margaret Lin</div>
+            </article>
+
+            <div class="family-center-emblem reveal-up" aria-hidden="true">
+              <div class="celestial-union-ring">
+                <span>&infin;</span>
+              </div>
+              <p>Two Families<br />One Celebration</p>
+            </div>
+
+            <article class="glass-card family-card holo-tilt reveal-up" data-tilt-intensity="8">
+              <div class="holo-foil-sheen" aria-hidden="true"></div>
+              <span class="family-role">Parents of the Groom</span>
+              <h3>Dr. David &amp; Mrs. Evelyn Mercer</h3>
+              <p class="family-location">Boston, Massachusetts</p>
+              <p class="family-blessing">
+                &ldquo;From the evening Lucas first spoke of Elena with unmistakable certainty, we knew he had found his lifelong partner. We cannot wait to raise a glass with everyone we hold dear.&rdquo;
+              </p>
+              <div class="family-siblings">With brother Ethan Mercer &amp; sister Clara Mercer-Hayes</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: OUR LOVE STORY -->
+      <section id="story" class="wedding-section" data-cosmos-scene="story">
+        <div class="section-inner">
+          <div class="section-header reveal-up">
+            <span class="section-eyebrow">Charting Our Orbit</span>
+            <h2 class="section-title">Our Love Story</h2>
+            <p class="section-lead">
+              Four luminous alignments across five years that brought two parallel orbits into one shared sky.
+            </p>
+          </div>
+
+          <div class="story-timeline" id="story-timeline">
+            <!-- Populated cleanly & enhanced with GSAP ScrollTrigger -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WEDDING EVENT SCHEDULE -->
+      <section id="schedule" class="wedding-section" data-cosmos-scene="schedule">
+        <div class="section-inner">
+          <div class="section-header reveal-up">
+            <span class="section-eyebrow">May 21 &ndash; 23, 2027</span>
+            <h2 class="section-title">Wedding Weekend Schedule</h2>
+            <p class="section-lead">
+              From Friday evening toasts to stargazing at midnight, every moment is crafted for unhurried joy and presence.
+            </p>
+          </div>
+
+          <div class="schedule-controls reveal-up">
+            <div class="schedule-filter-group" role="tablist" aria-label="Filter wedding events by day">
+              <button type="button" class="filter-pill active" data-day="all" role="tab" aria-selected="true">All Weekend</button>
+              <button type="button" class="filter-pill" data-day="friday" role="tab" aria-selected="false">Friday &middot; Welcome</button>
+              <button type="button" class="filter-pill" data-day="saturday" role="tab" aria-selected="false">Saturday &middot; Wedding Day</button>
+              <button type="button" class="filter-pill" data-day="sunday" role="tab" aria-selected="false">Sunday &middot; Farewell</button>
+            </div>
+            <button id="download-full-schedule-ics" type="button" class="btn-secondary-silver">
+              Add Full Weekend to Calendar (.ics)
+            </button>
+          </div>
+
+          <div id="schedule-grid" class="schedule-grid">
+            <!-- Populated by Schedule.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: COSMIC COUNTDOWN -->
+      <section id="countdown" class="wedding-section" data-cosmos-scene="countdown">
+        <div class="section-inner">
+          <div class="glass-card countdown-shell holo-tilt reveal-up" data-tilt-intensity="5">
+            <div class="holo-foil-sheen" aria-hidden="true"></div>
+            <span class="section-eyebrow">Until The Vows Begin</span>
+            <h2 class="section-title">Cosmic Countdown</h2>
+            <p class="countdown-target-copy">
+              Counting every heartbeat until Saturday, May 22, 2027 at 5:00 PM PDT in Santa Barbara.
+            </p>
+
+            <div class="countdown-dials" aria-live="polite">
+              <div class="countdown-dial">
+                <div class="dial-ring">
+                  <span id="cd-days" class="dial-number">000</span>
+                </div>
+                <span class="dial-label">Days</span>
+              </div>
+              <div class="countdown-dial">
+                <div class="dial-ring">
+                  <span id="cd-hours" class="dial-number">00</span>
+                </div>
+                <span class="dial-label">Hours</span>
+              </div>
+              <div class="countdown-dial">
+                <div class="dial-ring">
+                  <span id="cd-minutes" class="dial-number">00</span>
+                </div>
+                <span class="dial-label">Minutes</span>
+              </div>
+              <div class="countdown-dial">
+                <div class="dial-ring">
+                  <span id="cd-seconds" class="dial-number">00</span>
+                </div>
+                <span class="dial-label">Seconds</span>
+              </div>
+            </div>
+
+            <div class="countdown-footer-meta">
+              <span id="cd-local-tz" class="tz-pill">Showing countdown in your local time</span>
+              <button id="countdown-ics-btn" type="button" class="btn-primary-celestial">
+                Add Ceremony to Calendar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: WEDDING PHOTO GALLERY -->
+      <section id="gallery" class="wedding-section" data-cosmos-scene="gallery">
+        <div class="section-inner">
+          <div class="section-header reveal-up">
+            <span class="section-eyebrow">Captured Starlight</span>
+            <h2 class="section-title">Engagement &amp; Couple Gallery</h2>
+            <p class="section-lead">
+              Moments from our engagement evening beneath the Santa Barbara coastal sky and conservatory glass. Select any portrait to view full screen.
+            </p>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid">
+            <!-- Populated by Gallery.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: VENUE & DIRECTIONS -->
+      <section id="venue" class="wedding-section" data-cosmos-scene="venue">
+        <div class="section-inner">
+          <div class="section-header reveal-up">
+            <span class="section-eyebrow">Arrival &amp; Accommodations</span>
+            <h2 class="section-title">Venue &amp; Directions</h2>
+            <p class="section-lead">
+              Set high along the Santa Barbara Riviera ridge where coastal cypress groves open to unobstructed Pacific horizons and starry skies.
+            </p>
+          </div>
+
+          <div class="venue-layout">
+            <div class="glass-card venue-info-card reveal-up">
+              <span class="venue-tag">Ceremony &amp; Reception Estate</span>
+              <h3>Belvedere Botanical Conservatory &amp; Observatory</h3>
+              <p class="venue-address">
+                1480 Constellation Ridge Road<br />
+                Santa Barbara, CA 93108
+              </p>
+
+              <div class="venue-action-row">
+                <a
+                  href="https://maps.google.com/?q=Santa+Barbara+Botanic+Garden+CA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary-celestial"
+                >
+                  Open in Google Maps &nearr;
+                </a>
+                <button id="copy-address-btn" type="button" class="btn-secondary-silver">
+                  Copy Venue Address
+                </button>
+              </div>
+
+              <div class="venue-logistics-list">
+                <div class="logistics-item">
+                  <h4>Shuttle &amp; Valet</h4>
+                  <p>
+                    Complimentary white-glove valet begins at 4:00 PM at the Observatory Gate. Dedicated guest shuttles depart El Encanto &amp; Rosewood Miramar at 4:05 PM and 4:25 PM, returning continuously until 12:30 AM.
+                  </p>
+                </div>
+                <div class="logistics-item">
+                  <h4>Travel &amp; Airports</h4>
+                  <p>
+                    <strong>Santa Barbara Airport (SBA):</strong> 22 minutes via US-101 South.<br />
+                    <strong>Los Angeles International (LAX):</strong> 95 minutes north along the Pacific Coast.
+                  </p>
+                </div>
+                <div class="logistics-item">
+                  <h4>Preferred Hotel Blocks</h4>
+                  <p>
+                    Mention the <strong>Vance &ndash; Mercer Wedding</strong> by April 1, 2027 at <em>El Encanto Riviera</em> (5 mins away) or <em>Hotel Californian</em> (12 mins away) for preferred guest rates.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Interactive Celestial Estate Map -->
+            <div class="glass-card venue-map-card reveal-up">
+              <div class="venue-map-header">
+                <div>
+                  <span class="venue-tag">Interactive Estate Guide</span>
+                  <h4>Campus &amp; Stargazing Grounds</h4>
+                </div>
+                <span class="map-hint">Click markers for walking directions</span>
+              </div>
+              <div id="venue-interactive-map" class="venue-interactive-map">
+                <!-- Interactive SVG/HTML estate pins injected by VenueMap.js -->
+              </div>
+              <div id="venue-pin-detail" class="venue-pin-detail" aria-live="polite">
+                <strong>The Glasshouse Dome (Ceremony):</strong> Accessible glass pavilion surrounded by silver olive trees; gentle heated flagstone walkways from Valet Arrival.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: RSVP -->
+      <section id="rsvp" class="wedding-section" data-cosmos-scene="rsvp">
+        <div class="section-inner">
+          <div class="section-header reveal-up">
+            <span class="section-eyebrow">Kindly Reply by April 10, 2027</span>
+            <h2 class="section-title">Confirm Your Seat Beneath the Stars</h2>
+            <p class="section-lead">
+              Let us know which weekend gatherings you will attend, your dinner selection, and a song that brings you onto the dance floor.
+            </p>
+          </div>
+
+          <div class="rsvp-container" id="rsvp-container">
+            <!-- Rendered and managed by RsvpForm.js (Form + Holographic Guest Pass Confirmation) -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: MUSIC PLAYER SHOWCASE -->
+      <section id="music" class="wedding-section" data-cosmos-scene="music">
+        <div class="section-inner">
+          <div class="glass-card music-showcase-card holo-tilt reveal-up" data-tilt-intensity="6">
+            <div class="holo-foil-sheen" aria-hidden="true"></div>
+            <div class="music-showcase-grid">
+              <div>
+                <span class="section-eyebrow">Our Wedding Soundtrack</span>
+                <h2 class="section-title">Melodies of Midnight</h2>
+                <p class="section-lead">
+                  Listen to our custom-composed celestial nocturnal suite synthesized live in your browser—soft piano harmonics, warm analog pads, and starlight chimes curated for our evening.
+                </p>
+                <div class="track-list" id="music-track-list" role="listbox" aria-label="Wedding soundtrack tracks">
+                  <!-- Populated by MusicPlayer.js -->
+                </div>
+              </div>
+              <div class="music-visualizer-box">
+                <canvas id="music-visualizer-canvas" width="360" height="220" aria-label="Live audio spectrum visualization"></canvas>
+                <div class="music-big-controls">
+                  <button id="showcase-prev-btn" type="button" class="btn-icon-round" aria-label="Previous track">&lsaquo;</button>
+                  <button id="showcase-play-btn" type="button" class="btn-primary-celestial">
+                    Play Soundtrack
+                  </button>
+                  <button id="showcase-next-btn" type="button" class="btn-icon-round" aria-label="Next track">&rsaquo;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: CLOSING UNIVERSE SCENE -->
+      <section id="closing" class="wedding-section closing-section" data-cosmos-scene="closing">
+        <div class="section-inner closing-inner">
+          <div class="closing-constellation-badge reveal-up" aria-hidden="true">
+            <span class="closing-star-dot"></span>
+            <span class="closing-line"></span>
+            <span class="closing-monogram">E &amp; L</span>
+            <span class="closing-line"></span>
+            <span class="closing-star-dot"></span>
+          </div>
+          <span class="section-eyebrow reveal-up">Two Souls &middot; One Universe</span>
+          <h2 class="closing-title reveal-up">Until We Meet Under One Sky</h2>
+          <p class="closing-blessing reveal-up">
+            Thank you for being part of the constellations that shaped our lives. Whether near or afar, your love lights our path forward. We cannot wait to celebrate with you on May 22, 2027.
+          </p>
+          <p class="closing-signature reveal-up">With all our love, Elena &amp; Lucas</p>
+          <div class="closing-actions reveal-up">
+            <a href="#hero" class="btn-secondary-silver">Back to Top &uarr;</a>
+            <button id="closing-replay-btn" type="button" class="btn-primary-celestial">
+              Replay 3D Cinematic Intro
+            </button>
+          </div>
+          <footer class="wedding-footer">
+            <p>Elena Vance &amp; Lucas Mercer &middot; Saturday, May 22, 2027 &middot; Santa Barbara, California</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Unobtrusive Floating Mini Music Player -->
+    <div id="floating-music-bar" class="floating-music-bar" role="region" aria-label="Music player controls">
+      <button id="mini-play-btn" class="mini-play-btn" type="button" aria-label="Play or pause soundtrack">
+        <span id="mini-play-icon" aria-hidden="true">&#9654;</span>
+      </button>
+      <div class="mini-track-meta">
+        <span id="mini-track-title" class="mini-track-title">Nocturne I &middot; First Starlight</span>
+        <span id="mini-track-status" class="mini-track-status">Paused &middot; Click to listen</span>
+      </div>
+      <div class="mini-bars" id="mini-eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <button id="mini-next-btn" class="mini-ctrl-btn" type="button" aria-label="Next track" title="Next track">
+        &#9197;
+      </button>
+      <input
+        id="mini-volume-slider"
+        class="mini-volume-slider"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.55"
+        aria-label="Music volume"
+      />
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="gallery-lightbox" class="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo lightbox">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
+      <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption>
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-caption"></p>
+        </figcaption>
+      </figure>
+      <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">&rsaquo;</button>
+    </div>
+
+  </body>
+</html>

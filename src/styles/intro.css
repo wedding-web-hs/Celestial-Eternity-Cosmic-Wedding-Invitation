@@ -1,0 +1,422 @@
+/* Cinematic 3D Intro Stage & CSS 3D Rotating Holographic Card */
+.intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(20px, 4vw, 38px);
+  background: radial-gradient(circle at center, rgba(8, 13, 37, 0.15) 0%, rgba(8, 13, 37, 0.62) 100%);
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.intro-stage.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, transparent 35%, rgba(8, 13, 37, 0.72) 100%);
+}
+
+.intro-top-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.intro-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.intro-monogram-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  color: var(--starlight-white);
+  background: rgba(51, 32, 92, 0.72);
+  border: 1px solid rgba(247, 243, 255, 0.34);
+}
+
+.intro-theme-label {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.intro-narrative {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 680px;
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: 18px 24px;
+  border-radius: var(--radius-md);
+  background: rgba(8, 13, 37, 0.38);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(216, 220, 232, 0.12);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.intro-narrative.fade-away {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.intro-act-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.intro-act-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3.8vw, 2.75rem);
+  line-height: 1.18;
+  color: var(--starlight-white);
+  text-shadow: 0 4px 24px rgba(8, 13, 37, 0.9);
+}
+
+.intro-act-subtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--silver);
+}
+
+/* Constellation Vector Overlay Synced with 3D Stars */
+.intro-constellation-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.intro-constellation-overlay.is-visible {
+  opacity: 1;
+}
+
+.constellation-initials-svg {
+  width: min(86vw, 680px);
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(247, 243, 255, 0.65)) drop-shadow(0 0 28px rgba(118, 85, 165, 0.75));
+}
+
+.constellation-stroke {
+  stroke: var(--starlight-white);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+}
+
+.constellation-stroke-bridge {
+  stroke: var(--cosmic-purple);
+  stroke-width: 1.9;
+}
+
+.constellation-nodes circle {
+  fill: var(--starlight-white);
+  stroke: var(--cosmic-purple);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Floating CSS 3D Rotating Holographic Invitation Card */
+.intro-card-perspective {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  perspective: 1600px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.intro-card-perspective.is-active .intro-holo-card {
+  pointer-events: auto;
+}
+
+.intro-holo-card {
+  position: relative;
+  width: min(92vw, 560px);
+  height: min(76vh, 430px);
+  min-height: 360px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.holo-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 26px;
+  padding: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 23, 62, 0.94) 0%,
+    rgba(8, 13, 37, 0.96) 52%,
+    rgba(51, 32, 92, 0.88) 100%
+  );
+  border: 1px solid rgba(247, 243, 255, 0.34);
+  box-shadow:
+    0 32px 90px rgba(3, 5, 18, 0.85),
+    0 0 65px rgba(118, 85, 165, 0.38),
+    inset 0 1px 0 rgba(247, 243, 255, 0.32);
+  overflow: hidden;
+}
+
+.holo-face::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 110deg,
+    transparent 0deg,
+    rgba(118, 85, 165, 0.22) 60deg,
+    rgba(247, 243, 255, 0.16) 110deg,
+    rgba(216, 220, 232, 0.14) 170deg,
+    transparent 240deg
+  );
+  animation: holoShimmerSpin 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes holoShimmerSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.holo-back {
+  transform: rotateY(180deg);
+}
+
+.holo-inner-border {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(216, 220, 232, 0.28);
+  padding: clamp(20px, 4vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.holo-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--silver);
+  border-style: solid;
+}
+
+.holo-tl {
+  top: 10px;
+  left: 10px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.holo-tr {
+  top: 10px;
+  right: 10px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.holo-bl {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.holo-br {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.holo-kicker {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.holo-wax-seal {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 16px;
+  color: var(--starlight-white);
+}
+
+.holo-wax-seal .seal-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.holo-wax-seal span {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+}
+
+.holo-front-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  color: var(--starlight-white);
+}
+
+.holo-front-date {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* Back Face Invitation Typography */
+.holo-couple-names {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--starlight-white);
+}
+
+.holo-couple-names .amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--cosmic-purple);
+  filter: brightness(1.5);
+}
+
+.holo-invite-copy {
+  margin: 0 0 18px;
+  max-width: 440px;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  color: var(--silver);
+  line-height: 1.45;
+}
+
+.holo-meta-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(8, 13, 37, 0.65);
+  border: 1px solid rgba(216, 220, 232, 0.2);
+}
+
+.holo-meta-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 2px;
+}
+
+.holo-meta-value {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--starlight-white);
+}
+
+.holo-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.intro-progress-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.intro-step {
+  width: 28px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(216, 220, 232, 0.24);
+  transition: background 0.35s ease, width 0.35s ease;
+}
+
+.intro-step.active {
+  width: 48px;
+  background: var(--starlight-white);
+  box-shadow: 0 0 12px var(--glow-starlight);
+}
+
+@media (max-width: 560px) {
+  .intro-theme-label {
+    display: none;
+  }
+
+  .holo-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .intro-holo-card {
+    height: auto;
+    min-height: 420px;
+  }
+}

@@ -1,0 +1,274 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--midnight-navy);
+  color: var(--starlight-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 10%, rgba(51, 32, 92, 0.45), transparent 50%),
+    radial-gradient(circle at 80% 85%, rgba(118, 85, 165, 0.25), transparent 45%),
+    var(--midnight-navy);
+  color: var(--starlight-white);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+body.intro-locked {
+  overflow: hidden;
+}
+
+body.sky-explorer-active #universe-canvas-wrapper {
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 45;
+}
+
+body.sky-explorer-active #universe-canvas-wrapper:active {
+  cursor: grabbing;
+}
+
+body.sky-explorer-active .wedding-main {
+  opacity: 0.14;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* Fixed Fullscreen Three.js Canvas */
+#universe-canvas-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-universe);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+#universe-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#constellation-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-cursor-constellation);
+  pointer-events: none;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 120;
+  background: var(--starlight-white);
+  color: var(--midnight-navy);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+}
+
+/* Scrollable Main Wrapper */
+.wedding-main {
+  position: relative;
+  z-index: var(--z-main);
+  transition: opacity 0.45s ease, filter 0.45s ease;
+}
+
+.wedding-section {
+  position: relative;
+  padding: clamp(72px, 10vw, 124px) clamp(18px, 4vw, 40px);
+  scroll-margin-top: calc(var(--nav-height) + 14px);
+}
+
+.section-inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(34px, 5vw, 56px);
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(51, 32, 92, 0.55);
+  border: 1px solid rgba(216, 220, 232, 0.2);
+}
+
+.section-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--starlight-white);
+  text-shadow: 0 4px 28px rgba(8, 13, 37, 0.8);
+}
+
+.section-lead {
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.4vw, 1.14rem);
+  color: var(--silver);
+  line-height: 1.7;
+}
+
+/* High-Contrast Glass Card + CSS 3D Holographic Foil Foundation */
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(15, 21, 56, 0.86) 0%,
+    rgba(8, 13, 37, 0.84) 55%,
+    rgba(51, 32, 92, 0.58) 100%
+  );
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 64px rgba(3, 6, 20, 0.65),
+    inset 0 1px 0 rgba(247, 243, 255, 0.16);
+  overflow: hidden;
+}
+
+/* CSS 3D Holographic Tilt Containers */
+.holo-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  will-change: transform;
+}
+
+.holo-tilt:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.holo-foil-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.45;
+  background: radial-gradient(
+    circle at var(--pointer-x, 50%) var(--pointer-y, 35%),
+    rgba(247, 243, 255, 0.18),
+    rgba(118, 85, 165, 0.12) 35%,
+    transparent 65%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+}
+
+/* Buttons */
+.btn-primary-celestial,
+.btn-secondary-silver,
+.btn-ghost-silver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  padding: 13px 26px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-primary-celestial {
+  background: linear-gradient(135deg, var(--cosmic-purple) 0%, #523482 50%, var(--deep-violet) 100%);
+  color: var(--starlight-white);
+  border-color: rgba(247, 243, 255, 0.38);
+  box-shadow: 0 8px 28px rgba(118, 85, 165, 0.45), inset 0 1px 0 rgba(247, 243, 255, 0.28);
+}
+
+.btn-primary-celestial:hover,
+.btn-primary-celestial:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(118, 85, 165, 0.65), inset 0 1px 0 rgba(247, 243, 255, 0.45);
+}
+
+.btn-secondary-silver {
+  background: rgba(216, 220, 232, 0.1);
+  color: var(--starlight-white);
+  border-color: rgba(216, 220, 232, 0.36);
+}
+
+.btn-secondary-silver:hover,
+.btn-secondary-silver:focus-visible {
+  background: rgba(216, 220, 232, 0.19);
+  border-color: var(--starlight-white);
+  transform: translateY(-2px);
+}
+
+.btn-ghost-silver {
+  background: rgba(8, 13, 37, 0.55);
+  color: var(--silver);
+  border-color: rgba(216, 220, 232, 0.24);
+  padding: 11px 20px;
+}
+
+.btn-ghost-silver:hover,
+.btn-ghost-silver:focus-visible {
+  color: var(--starlight-white);
+  border-color: var(--silver);
+  background: rgba(51, 32, 92, 0.55);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--starlight-white);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .holo-tilt,
+  .btn-primary-celestial,
+  .btn-secondary-silver {
+    transition: none !important;
+  }
+}
